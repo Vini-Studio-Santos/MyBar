@@ -15,7 +15,7 @@ public class ContaService {
 	private ContaRepository contaRepository;
 	
 	public List<Conta> pesquisarConta(Integer numero, String cpf, String nomeCliente, Boolean ativo){
-		List<Conta> lista = contaRepository.filtrarContas(ativo=ativo,numero=numero , cpf=cpf, nomeCliente=nomeCliente);
+		List<Conta> lista = contaRepository.filtrarContas(ativo,numero ,cpf,nomeCliente);
 		return lista;
 	}
 }
