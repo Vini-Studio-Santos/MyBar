@@ -15,7 +15,7 @@ import com.Trabalho.MyBar.service.ContaService;
 
 @RestController 
 @CrossOrigin ("*")
-@RequestMapping ("/conta")
+@RequestMapping ("/contas")
 public class ContaController {
 
 	@Autowired
