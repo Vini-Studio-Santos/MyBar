@@ -1,5 +1,6 @@
 package com.Trabalho.MyBar.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,4 +28,9 @@ public interface ContaRepository extends JpaRepository<Conta, Integer>{
 			@Param("cpf") String cpf,
 			@Param("nomeCliente") String nomeCliente
 	);
+
+	@Query("SELECT COUNT(c) FROM Conta c " +
+           "WHERE c.ativo = false AND c.data_abertura BETWEEN :inicio AND :fim")
+    long contarContasFechadas(@Param("inicio") LocalDate inicio,
+                              @Param("fim") LocalDate fim);
 }
