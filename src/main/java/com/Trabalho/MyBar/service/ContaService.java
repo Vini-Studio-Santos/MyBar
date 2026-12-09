@@ -66,8 +66,8 @@ public class ContaService {
             throw new IllegalArgumentException("O CPF do cliente é obrigatório.");
         }
         String cpfLimpo = normalizarCpf(dto.getCpf());
-        if (cpfLimpo.length() != 11) {
-            throw new IllegalArgumentException("CPF inválido. Informe os 11 dígitos.");
+        if (!cpfValido(cpfLimpo)) {
+            throw new IllegalArgumentException("CPF inválido.");
         }
         if (dto.getNumero() == null) {
             throw new IllegalArgumentException("O número da conta é obrigatório.");
@@ -200,5 +200,25 @@ public class ContaService {
 
     public String normalizarCpf(String cpf) {
         return cpf.replaceAll("\\D", "");
+    }
+
+    private boolean cpfValido(String cpf) {
+        if (cpf.length() != 11 || cpf.chars().distinct().count() == 1) {
+            return false;
+        }
+        for (int t = 9; t < 11; t++) {
+            int soma = 0;
+            for (int i = 0; i < t; i++) {
+                soma += (cpf.charAt(i) - '0') * (t + 1 - i);
+            }
+            int digito = (soma * 10) % 11;
+            if (digito == 10) {
+                digito = 0;
+            }
+            if (digito != cpf.charAt(t) - '0') {
+                return false;
+            }
+        }
+        return true;
     }
 }

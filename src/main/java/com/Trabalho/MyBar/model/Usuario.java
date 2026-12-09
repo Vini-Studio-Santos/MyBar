@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity 
 @Table(name="usuario") 
@@ -18,6 +19,7 @@ public class Usuario {
     @Column(name="email", length = 125, nullable = false)
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name="senha", columnDefinition = "TEXT", nullable = false)
     private String senha;
 

@@ -1,5 +1,6 @@
 package com.Trabalho.MyBar.repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,14 @@ public interface ItensDaContaRepository extends JpaRepository<ItensDaConta, Inte
        "AND itens.conta_id.data_abertura BETWEEN :inicio AND :fim " +
        "GROUP BY tipo.descricao")
     List<Map<String, Object>> somarPorTipo(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
+
+    @Query("SELECT SUM(ROUND(i.quantidade * ic.valor * t.gorjeta, 2)) " +
+       "FROM ItensDaConta i " +
+       "JOIN i.item_cardapio_codigo ic " +
+       "JOIN ic.tipo_item_codigo t " +
+       "WHERE i.ativo = true AND i.conta_id.ativo = false " +
+       "AND i.conta_id.data_abertura BETWEEN :inicio AND :fim")
+    BigDecimal somarGorjetas(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
 
     @Query("SELECT i FROM ItensDaConta i WHERE i.conta_id.id = :contaId AND i.ativo = true ORDER BY i.id ASC")
     List<ItensDaConta> listarAtivosPorConta(@Param("contaId") Integer contaId);
