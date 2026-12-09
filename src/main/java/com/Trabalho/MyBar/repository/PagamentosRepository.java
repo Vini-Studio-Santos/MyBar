@@ -25,4 +25,10 @@ public interface PagamentosRepository extends JpaRepository<Pagamentos, Integer>
            "GROUP BY p.forma_pagamento")
     List<Map<String, Object>> somarPorForma(@Param("inicio") LocalDate inicio,
                                             @Param("fim") LocalDate fim);
+    
+    @Query("SELECT p FROM Pagamentos p WHERE p.conta_id.id = :contaId AND p.ativo = true ORDER BY p.id ASC")
+    List<Pagamentos> listarAtivosPorConta(@Param("contaId") Integer contaId);
+    
+    @Query("SELECT COUNT(p) > 0 FROM Pagamentos p WHERE p.conta_id.id = :contaId")
+    boolean existeAlgumPagamentoNaConta(@Param("contaId") Integer contaId);
 }

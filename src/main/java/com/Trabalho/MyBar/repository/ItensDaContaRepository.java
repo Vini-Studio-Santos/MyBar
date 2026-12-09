@@ -22,4 +22,36 @@ public interface ItensDaContaRepository extends JpaRepository<ItensDaConta, Inte
        "AND itens.conta_id.data_abertura BETWEEN :inicio AND :fim " +
        "GROUP BY tipo.descricao")
     List<Map<String, Object>> somarPorTipo(@Param("inicio") LocalDate inicio, @Param("fim") LocalDate fim);
+
+    @Query("SELECT i FROM ItensDaConta i WHERE i.conta_id.id = :contaId AND i.ativo = true ORDER BY i.id ASC")
+    List<ItensDaConta> listarAtivosPorConta(@Param("contaId") Integer contaId);
+
+    @Query("SELECT COUNT(i) > 0 FROM ItensDaConta i WHERE i.conta_id.id = :contaId AND i.ativo = true")
+    boolean existeItemAtivoNaConta(@Param("contaId") Integer contaId);
+
+    @Query("SELECT COUNT(i) > 0 FROM ItensDaConta i WHERE i.conta_id.id = :contaId")
+    boolean existeAlgumItemNaConta(@Param("contaId") Integer contaId);
+
+    @Query("""
+        SELECT i FROM ItensDaConta i
+        WHERE i.ativo = true
+          AND i.conta_id.ativo = true
+          AND i.item_cardapio_codigo.tipo_item_codigo.cozinha = true
+          AND (:numeroConta IS NULL OR i.conta_id.numero = :numeroConta)
+        ORDER BY i.id ASC
+    """)
+    List<ItensDaConta> listarPedidosCozinha(@Param("numeroConta") Integer numeroConta);
+
+    @Query("""
+        SELECT i FROM ItensDaConta i
+        WHERE i.ativo = true
+          AND i.conta_id.ativo = true
+          AND (:numeroConta IS NULL OR i.conta_id.numero = :numeroConta)
+          AND (:cliente IS NULL OR LOWER(i.conta_id.cliente_cpf.nome) LIKE LOWER(CONCAT('%', :cliente, '%')))
+        ORDER BY i.id ASC
+    """)
+    List<ItensDaConta> listarPedidosEntregas(
+            @Param("numeroConta") Integer numeroConta,
+            @Param("cliente") String cliente
+    );
 }
